@@ -1,0 +1,165 @@
+scalar Time
+
+interface Node { id: ID! }
+
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+  endCursor: String
+}
+
+directive @auth(roles: [String!]) on FIELD_DEFINITION
+
+type Query {
+  node(id: ID!): Node
+  health: String!
+}
+
+type Mutation {
+  _noop: Boolean
+}
+
+# BEGIN GENERATED
+scalar Timestamptz
+
+type Blog implements Node {
+  id: ID!
+  name: String!
+  description: String
+  slug: String!
+  ownerId: ID!
+  createdAt: Timestamptz!
+  updatedAt: Timestamptz!
+}
+
+type BlogEdge {
+  cursor: String!
+  node: Blog
+}
+
+type BlogConnection {
+  edges: [BlogEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type BlogRole implements Node {
+  id: ID!
+  userId: ID!
+  blogId: ID!
+  role: String!
+  createdAt: Timestamptz!
+  updatedAt: Timestamptz!
+}
+
+type BlogRoleEdge {
+  cursor: String!
+  node: BlogRole
+}
+
+type BlogRoleConnection {
+  edges: [BlogRoleEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type Comment implements Node {
+  id: ID!
+  content: String!
+  authorId: ID!
+  postId: ID!
+  parentCommentId: ID
+  createdAt: Timestamptz!
+  updatedAt: Timestamptz!
+  deletedAt: Timestamptz
+}
+
+type CommentEdge {
+  cursor: String!
+  node: Comment
+}
+
+type CommentConnection {
+  edges: [CommentEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type Post implements Node {
+  id: ID!
+  title: String!
+  slug: String!
+  content: String!
+  published: Boolean!
+  authorId: ID!
+  blogId: ID!
+  createdAt: Timestamptz!
+  updatedAt: Timestamptz!
+  publishedAt: Timestamptz
+  deletedAt: Timestamptz
+}
+
+type PostEdge {
+  cursor: String!
+  node: Post
+}
+
+type PostConnection {
+  edges: [PostEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type Tag implements Node {
+  id: ID!
+  name: String!
+  color: String
+  createdAt: Timestamptz!
+  updatedAt: Timestamptz!
+}
+
+type TagEdge {
+  cursor: String!
+  node: Tag
+}
+
+type TagConnection {
+  edges: [TagEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type User implements Node {
+  id: ID!
+  sub: String!
+  email: String!
+  username: String!
+  displayName: String
+  avatar: String
+  bio: String
+  createdAt: Timestamptz!
+  updatedAt: Timestamptz!
+}
+
+type UserEdge {
+  cursor: String!
+  node: User
+}
+
+type UserConnection {
+  edges: [UserEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+extend type Query {
+  blogs(first: Int, after: String, last: Int, before: String): BlogConnection!
+  blogRoles(first: Int, after: String, last: Int, before: String): BlogRoleConnection!
+  comments(first: Int, after: String, last: Int, before: String): CommentConnection!
+  posts(first: Int, after: String, last: Int, before: String): PostConnection!
+  tags(first: Int, after: String, last: Int, before: String): TagConnection!
+  users(first: Int, after: String, last: Int, before: String): UserConnection!
+}
+
+# END GENERATED

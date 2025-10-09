@@ -1,0 +1,23 @@
+schema:
+  - internal/graphql/schema.graphqls
+exec:
+  filename: internal/graphql/generated.go
+model:
+  filename: internal/graphql/models_gen.go
+resolver:
+  layout: follow-schema
+  dir: internal/graphql/resolvers
+  package: resolvers
+models:
+  User:
+    model: github.com/deicod/ermtests/blog/internal/graphql.User
+  Blog:
+    model: github.com/deicod/ermtests/blog/internal/graphql.Blog
+  Post:
+    model: github.com/deicod/ermtests/blog/internal/graphql.Post
+  Comment:
+    model: github.com/deicod/ermtests/blog/internal/graphql.Comment
+  Tag:
+    model: github.com/deicod/ermtests/blog/internal/graphql.Tag
+  BlogRole:
+    model: github.com/deicod/ermtests/blog/internal/graphql.BlogRole
