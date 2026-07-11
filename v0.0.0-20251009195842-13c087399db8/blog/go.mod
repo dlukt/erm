@@ -5,7 +5,7 @@ go 1.25.2
 require (
 	github.com/99designs/gqlgen v0.17.81
 	github.com/deicod/erm v0.0.0-20251009195842-13c087399db8
-	github.com/jackc/pgx/v5 v5.7.6
+	github.com/jackc/pgx/v5 v5.9.2
 	github.com/vektah/gqlparser/v2 v2.5.30
 )
 
